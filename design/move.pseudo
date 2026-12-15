@@ -7,19 +7,22 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+# NEEDS: current_room, command (north/south/east/west), and the map of rooms.
 
-# TODO 2: Prompt for and receive the player's movement command.
+Output "enter a move (go north, go south, go east, go west): "
+INPUT command 
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+IF the current room has an exit in the direction of command THEN
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+  SET current_room = the room in that direction
+  OUTPUT "You move to " + current_room 
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+ELSE
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+  OUTPUT "You can't go that way." 
+
+ENDIF
+
+WHILE the game has not ended
+  (prompt, validate, move, repeat as above)
+ENDWHILE
